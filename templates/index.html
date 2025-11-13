@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Senhas Seguras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 >Gerador de Senhas Seguras</h1>
+        <form method="POST">
+            <label>Tamanho da senha:</label>
+            <input type="number" name="length" value="12" min="4" max="64">
+
+            <div class="options">
+                <label><input type="checkbox" name="lower" checked> Letras minúsculas</label><br>
+                <label><input type="checkbox" name="upper" checked> Letras maiúsculas</label><br>
+                <label><input type="checkbox" name="digits" checked> Números</label><br>
+                <label><input type="checkbox" name="symbols" checked> Símbolos</label><br>
+                <label><input type="checkbox" name="avoid" checked> Evitar caracteres ambíguos</label>
+            </div>
+
+            <button type="submit">Gerar Senha</button>
+        </form>
+
+        {% if password %}
+        <div class="result">
+            <h2>Sua senha gerada:</h2>
+            <p id="password">{{ password }}</p>
+            <button onclick="copyPassword()">📋 Copiar</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function copyPassword() {
+            const text = document.getElementById("password").innerText;
+            navigator.clipboard.writeText(text);
+            alert("Senha copiada para a área de transferência!");
+        }
+    </script>
+</body>
+</html>
